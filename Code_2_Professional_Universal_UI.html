@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive, interactive storefront starter template.">
+  <title>Forma — Everyday Essentials</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: { ink: "#17211f", lime: "#c9f36a", paper: "#f6f7f2" },
+        fontFamily: { sans: ["Inter", "ui-sans-serif", "system-ui"] },
+        boxShadow: { lift: "0 20px 55px rgba(23,33,31,.10)" }
+      }}
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: "DM Sans", sans-serif; }
+    .reveal { animation: reveal .65s ease both; }
+    @keyframes reveal { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    .product-card:hover .product-art { transform: scale(1.06) rotate(-2deg); }
+    .product-art { transition: transform .35s ease; }
+  </style>
+</head>
+<body class="bg-paper text-ink">
+  <!-- COMMON HEADER: for another practical, rename brand and navigation links -->
+  <header class="sticky top-0 z-50 border-b border-ink/10 bg-paper/90 backdrop-blur-xl">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4" aria-label="Main navigation">
+      <a href="#home" class="text-2xl font-extrabold tracking-[-.07em]">forma<span class="text-emerald-600">.</span></a>
+      <div class="hidden items-center gap-8 text-sm font-semibold md:flex">
+        <a class="transition hover:text-emerald-700" href="#collection">Collection</a>
+        <a class="transition hover:text-emerald-700" href="#story">Our story</a>
+        <a class="transition hover:text-emerald-700" href="#faq">FAQs</a>
+        <a class="transition hover:text-emerald-700" href="#contact">Contact</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="#collection" class="hidden rounded-full border border-ink/20 px-4 py-2 text-sm font-bold transition hover:bg-ink hover:text-white sm:inline-flex">Explore</a>
+        <button id="mobileToggle" class="rounded-full bg-ink px-4 py-2 text-sm font-bold text-white md:hidden" aria-expanded="false" aria-controls="mobileNav">Menu</button>
+        <a href="#collection" class="relative rounded-full bg-lime px-4 py-2 text-sm font-extrabold" aria-label="Cart, item count"><span id="cartCount">0</span> bag</a>
+      </div>
+    </nav>
+    <div id="mobileNav" class="hidden border-t border-ink/10 px-5 py-3 md:hidden">
+      <a class="block py-2" href="#collection">Collection</a><a class="block py-2" href="#story">Our story</a><a class="block py-2" href="#faq">FAQs</a><a class="block py-2" href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- COMMON HERO: change headline, description, CTA and hero art for any topic -->
+    <section class="overflow-hidden">
+      <div class="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 md:grid-cols-[1.05fr_.95fr] md:py-24">
+        <div class="reveal">
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white px-4 py-2 text-xs font-bold uppercase tracking-widest"><span class="h-2 w-2 rounded-full bg-emerald-500"></span> Thoughtful essentials, made simple</div>
+          <h1 class="max-w-2xl text-5xl font-extrabold leading-[1.02] tracking-[-.06em] sm:text-6xl lg:text-7xl">Good things.<br><span class="text-emerald-700">Better every day.</span></h1>
+          <p class="mt-6 max-w-lg text-lg leading-8 text-ink/65">Discover useful everyday pieces with considered design, quality materials and a little more joy in the ordinary.</p>
+          <div class="mt-8 flex flex-wrap gap-3"><a href="#collection" class="rounded-full bg-ink px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-emerald-800">Shop collection ↗</a><a href="#story" class="rounded-full border border-ink/20 px-7 py-4 text-sm font-bold transition hover:bg-white">Discover our story</a></div>
+          <div class="mt-12 flex gap-8 border-t border-ink/10 pt-6"><div><p class="text-2xl font-extrabold">4.9/5</p><p class="text-xs text-ink/55">Customer rating</p></div><div><p class="text-2xl font-extrabold">1.2k+</p><p class="text-xs text-ink/55">Happy customers</p></div><div><p class="text-2xl font-extrabold">Easy</p><p class="text-xs text-ink/55">Returns & support</p></div></div>
+        </div>
+        <div class="relative">
+          <div class="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-lime blur-3xl opacity-70"></div>
+          <div class="relative grid min-h-[390px] place-items-center overflow-hidden rounded-[2rem] bg-[#dfe9d3] p-8 sm:min-h-[500px]">
+            <div class="absolute left-7 top-7 rounded-full bg-white/70 px-4 py-2 text-xs font-extrabold uppercase tracking-widest">Season edit / 2026</div>
+            <div class="product-art text-[170px] drop-shadow-xl sm:text-[220px]" aria-hidden="true">👜</div>
+            <div class="absolute bottom-7 left-7 right-7 flex items-end justify-between"><div><p class="text-xs font-bold uppercase tracking-widest">Featured pick</p><p class="mt-1 text-2xl font-extrabold">The daily carry</p></div><span class="grid h-12 w-12 place-items-center rounded-full bg-lime text-xl">↗</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST / BENEFIT STRIP: common component -->
+    <section class="border-y border-ink/10 bg-white">
+      <div class="mx-auto grid max-w-7xl gap-5 px-5 py-6 text-sm font-semibold sm:grid-cols-3">
+        <p>✦ Carefully selected products</p><p>✦ Simple, secure demo checkout</p><p>✦ Friendly customer support</p>
+      </div>
+    </section>
+
+    <!-- PRODUCT CARDS: JavaScript array + loop creates reusable cards -->
+    <section id="collection" class="mx-auto max-w-7xl px-5 py-20">
+      <div class="mb-9 flex flex-wrap items-end justify-between gap-5">
+        <div><p class="text-xs font-extrabold uppercase tracking-[.2em] text-emerald-700">The collection</p><h2 class="mt-3 text-4xl font-extrabold tracking-[-.05em] sm:text-5xl">Made for your everyday.</h2></div>
+        <p class="max-w-sm text-sm leading-6 text-ink/60">A small selection of customer favourites. Add, remove or rename these products in the JavaScript array.</p>
+      </div>
+      <div class="mb-7 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-2" id="filters">
+          <button data-filter="All" class="filterBtn rounded-full bg-ink px-5 py-2 text-sm font-bold text-white">All items</button>
+          <button data-filter="Accessories" class="filterBtn rounded-full border border-ink/15 px-5 py-2 text-sm font-bold hover:bg-white">Accessories</button>
+          <button data-filter="Lifestyle" class="filterBtn rounded-full border border-ink/15 px-5 py-2 text-sm font-bold hover:bg-white">Lifestyle</button>
+        </div>
+        <label class="flex items-center gap-2 text-sm font-semibold">Sort
+          <select id="sortSelect" class="rounded-full border border-ink/15 bg-white px-4 py-2"><option value="default">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+        </label>
+      </div>
+      <div id="products" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <p id="noResults" class="hidden rounded-2xl bg-white p-8 text-center text-ink/60">No items in this category.</p>
+    </section>
+
+    <!-- STORY / ABOUT: common section can become About Us, About Gym, About Restaurant etc. -->
+    <section id="story" class="bg-ink py-20 text-white">
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 md:grid-cols-2">
+        <div class="rounded-[2rem] bg-[#35443c] p-10 sm:p-14"><div class="text-8xl" aria-hidden="true">🌱</div><p class="mt-8 text-xs font-bold uppercase tracking-[.2em] text-lime">Our point of view</p><p class="mt-3 text-3xl font-extrabold leading-tight">Less noise. More of what matters.</p></div>
+        <div><p class="text-xs font-extrabold uppercase tracking-[.2em] text-lime">A little about us</p><h2 class="mt-3 text-4xl font-extrabold tracking-[-.05em] sm:text-5xl">Designed around real life.</h2><p class="mt-6 leading-8 text-white/65">We believe good design should feel effortless. Our goal is to make choosing, using and enjoying the things you need feel simple from the first click.</p><a href="#contact" class="mt-8 inline-flex rounded-full bg-lime px-6 py-3 font-extrabold text-ink transition hover:-translate-y-1">Talk to our team ↗</a></div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIAL CARD: common for service, restaurant, gym, clinic and ecommerce -->
+    <section class="mx-auto max-w-7xl px-5 py-20">
+      <div class="rounded-[2rem] bg-lime p-8 sm:p-12">
+        <p class="text-xs font-extrabold uppercase tracking-[.2em]">Kind words</p>
+        <p class="mt-5 max-w-4xl text-3xl font-extrabold leading-tight tracking-[-.04em] sm:text-4xl">“The whole experience felt easy — from finding what I needed to getting help when I had a question.”</p>
+        <p class="mt-6 text-sm font-bold">— A happy customer</p>
+      </div>
+    </section>
+
+    <!-- FAQ ACCORDION: JavaScript show/hide toggle -->
+    <section id="faq" class="bg-white py-20">
+      <div class="mx-auto grid max-w-7xl gap-10 px-5 md:grid-cols-[.7fr_1.3fr]">
+        <div><p class="text-xs font-extrabold uppercase tracking-[.2em] text-emerald-700">Need to know</p><h2 class="mt-3 text-4xl font-extrabold tracking-[-.05em]">Questions, answered.</h2><p class="mt-4 leading-7 text-ink/60">Frequently asked questions can be changed to suit the practical topic.</p></div>
+        <div id="faqList" class="space-y-3">
+          <article class="rounded-2xl border border-ink/10 p-5"><button class="faqToggle flex w-full items-center justify-between gap-4 text-left font-extrabold" aria-expanded="false">How can I place an order?<span>＋</span></button><p class="faqContent hidden pt-4 leading-7 text-ink/60">Choose a product and press Add to bag. This is a frontend demonstration; no real payment is processed.</p></article>
+          <article class="rounded-2xl border border-ink/10 p-5"><button class="faqToggle flex w-full items-center justify-between gap-4 text-left font-extrabold" aria-expanded="false">Can I change or cancel an order?<span>＋</span></button><p class="faqContent hidden pt-4 leading-7 text-ink/60">For a real website, connect this section to your order and support policy.</p></article>
+          <article class="rounded-2xl border border-ink/10 p-5"><button class="faqToggle flex w-full items-center justify-between gap-4 text-left font-extrabold" aria-expanded="false">How can I contact the team?<span>＋</span></button><p class="faqContent hidden pt-4 leading-7 text-ink/60">Use the contact form below and provide your name, email and message.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM: semantic labels + input types + client-side validation -->
+    <section id="contact" class="mx-auto max-w-7xl px-5 py-20">
+      <div class="grid gap-10 rounded-[2rem] bg-[#e7ecdf] p-7 sm:p-12 md:grid-cols-2">
+        <div><p class="text-xs font-extrabold uppercase tracking-[.2em] text-emerald-800">Get in touch</p><h2 class="mt-3 text-4xl font-extrabold tracking-[-.05em]">Let's start a conversation.</h2><p class="mt-5 max-w-md leading-7 text-ink/65">Have a question or need help? Send a message using this demo form.</p><div class="mt-8 space-y-3 text-sm font-semibold"><p>✉ hello@example.com</p><p>⌖ Nagpur, Maharashtra</p><p>◷ Mon–Sat, 10 AM–6 PM</p></div></div>
+        <form id="contactForm" class="space-y-4 rounded-3xl bg-white p-6 shadow-lift" novalidate>
+          <div><label for="name" class="mb-2 block text-sm font-bold">Your name</label><input id="name" type="text" required minlength="3" autocomplete="name" placeholder="Full name" class="w-full rounded-xl border border-ink/15 px-4 py-3 outline-none transition focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20"><small id="nameErr" class="text-red-600"></small></div>
+          <div><label for="mail" class="mb-2 block text-sm font-bold">Email address</label><input id="mail" type="email" required autocomplete="email" placeholder="you@example.com" class="w-full rounded-xl border border-ink/15 px-4 py-3 outline-none transition focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20"><small id="mailErr" class="text-red-600"></small></div>
+          <div><label for="phone" class="mb-2 block text-sm font-bold">Phone number</label><input id="phone" type="tel" inputmode="numeric" required pattern="[0-9]{10}" placeholder="10 digit mobile number" class="w-full rounded-xl border border-ink/15 px-4 py-3 outline-none transition focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20"><small id="phoneErr" class="text-red-600"></small></div>
+          <div><label for="message" class="mb-2 block text-sm font-bold">Message</label><textarea id="message" rows="3" minlength="10" required placeholder="How can we help?" class="w-full rounded-xl border border-ink/15 px-4 py-3 outline-none transition focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20"></textarea><small id="messageErr" class="text-red-600"></small></div>
+          <label class="flex gap-3 text-xs leading-5 text-ink/60"><input id="agree" type="checkbox" required class="mt-1 accent-emerald-700"> I confirm that the details provided are correct.</label>
+          <button class="w-full rounded-full bg-ink px-6 py-4 font-extrabold text-white transition hover:bg-emerald-800" type="submit">Send message ↗</button>
+          <p id="formStatus" role="status" aria-live="polite" class="text-sm font-bold"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- COMMON FOOTER: change links, brand and details for the practical -->
+  <footer class="bg-ink py-10 text-white">
+    <div class="mx-auto grid max-w-7xl gap-8 px-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div><a href="#home" class="text-3xl font-extrabold tracking-[-.07em]">forma<span class="text-lime">.</span></a><p class="mt-4 max-w-xs text-sm leading-6 text-white/55">Everyday essentials, thoughtfully selected. A reusable frontend practical template.</p></div>
+      <div><h3 class="font-extrabold">Explore</h3><div class="mt-4 space-y-2 text-sm text-white/60"><a class="block hover:text-lime" href="#collection">Collection</a><a class="block hover:text-lime" href="#story">Our story</a></div></div>
+      <div><h3 class="font-extrabold">Help</h3><div class="mt-4 space-y-2 text-sm text-white/60"><a class="block hover:text-lime" href="#faq">FAQs</a><a class="block hover:text-lime" href="#contact">Contact</a></div></div>
+      <div><h3 class="font-extrabold">Stay in the loop</h3><p class="mt-3 text-sm text-white/55">New ideas, useful updates and more.</p><a href="#contact" class="mt-4 inline-block rounded-full bg-lime px-5 py-3 text-sm font-extrabold text-ink">Join us ↗</a></div>
+    </div>
+    <div class="mx-auto mt-10 flex max-w-7xl flex-col justify-between gap-3 border-t border-white/10 px-5 pt-6 text-xs text-white/45 sm:flex-row"><p>© <span id="year"></span> Forma Studio. All rights reserved.</p><a href="#home" class="hover:text-lime">Back to top ↑</a></div>
+  </footer>
+
+  <script>
+    // PRODUCT DATA: Change these objects for restaurant dishes, gym plans or services.
+    const productData = [
+      { id: 1, name: "Everyday Tote", category: "Accessories", price: 1299, emoji: "👜", tag: "BESTSELLER", desc: "A practical companion for busy days.", bg: "bg-[#e6edda]" },
+      { id: 2, name: "Ceramic Bottle", category: "Lifestyle", price: 899, emoji: "🧴", tag: "NEW", desc: "Simple form, made for daily use.", bg: "bg-[#e9e2d8]" },
+      { id: 3, name: "Weekend Pack", category: "Accessories", price: 1899, emoji: "🎒", tag: "POPULAR", desc: "Room for everything that matters.", bg: "bg-[#dfe8e8]" },
+      { id: 4, name: "Desk Companion", category: "Lifestyle", price: 699, emoji: "🪴", tag: "EDITOR'S PICK", desc: "A little calm for your workspace.", bg: "bg-[#eee5d7]" },
+      { id: 5, name: "Active Bottle", category: "Lifestyle", price: 599, emoji: "🥤", tag: "FAVOURITE", desc: "Take your everyday refreshment along.", bg: "bg-[#e5e8f0]" },
+      { id: 6, name: "Mini Pouch", category: "Accessories", price: 499, emoji: "👝", tag: "JUST IN", desc: "Keep the little things together.", bg: "bg-[#f0e2e2]" }
+    ];
+
+    // STATE: JavaScript variables, data types and operators.
+    let cart = 0;
+    let activeFilter = "All";
+    let activeSort = "default";
+
+    // DOM selection and reusable render function.
+    const productContainer = document.querySelector("#products");
+    const cartCount = document.querySelector("#cartCount");
+
+    function renderProducts() {
+      // Array filter + conditional logic + sorting.
+      let visibleProducts = productData.filter(product =>
+        activeFilter === "All" || product.category === activeFilter
+      );
+
+      if (activeSort === "low") visibleProducts.sort((a, b) => a.price - b.price);
+      if (activeSort === "high") visibleProducts.sort((a, b) => b.price - a.price);
+
+      productContainer.innerHTML = "";
+      document.querySelector("#noResults").classList.toggle("hidden", visibleProducts.length > 0);
+
+      // Loop creates each product card dynamically.
+      visibleProducts.forEach(product => {
+        const card = document.createElement("article");
+        card.className = "product-card group overflow-hidden rounded-[1.5rem] border border-ink/10 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-lift reveal";
+        card.innerHTML = `
+          <div class="${product.bg} relative grid h-64 place-items-center overflow-hidden">
+            <span class="absolute left-4 top-4 rounded-full bg-white/80 px-3 py-1 text-[10px] font-extrabold tracking-widest">${product.tag}</span>
+            <span class="product-art text-8xl" aria-hidden="true">${product.emoji}</span>
+          </div>
+          <div class="p-5">
+            <p class="text-[11px] font-extrabold uppercase tracking-[.16em] text-emerald-700">${product.category}</p>
+            <div class="mt-2 flex items-start justify-between gap-3"><h3 class="text-xl font-extrabold">${product.name}</h3><strong>₹${product.price.toLocaleString("en-IN")}</strong></div>
+            <p class="mt-2 text-sm leading-6 text-ink/55">${product.desc}</p>
+            <button data-product="${product.id}" class="addToCart mt-5 w-full rounded-full bg-ink px-5 py-3 text-sm font-extrabold text-white transition hover:bg-emerald-800">Add to bag +</button>
+          </div>`;
+        productContainer.appendChild(card);
+      });
+    }
+
+    // Event delegation: one listener handles clicks on dynamically generated buttons.
+    productContainer.addEventListener("click", event => {
+      const addButton = event.target.closest(".addToCart");
+      if (!addButton) return;
+      const productId = Number(addButton.dataset.product);
+      const chosenProduct = productData.find(item => item.id === productId);
+      if (chosenProduct) {
+        cart += 1;
+        cartCount.textContent = cart;
+        addButton.textContent = "Added ✓";
+        addButton.classList.add("bg-emerald-700");
+      }
+    });
+
+    // Filter buttons use event listeners and data attributes.
+    document.querySelector("#filters").addEventListener("click", event => {
+      const filterButton = event.target.closest(".filterBtn");
+      if (!filterButton) return;
+      activeFilter = filterButton.dataset.filter;
+      document.querySelectorAll(".filterBtn").forEach(btn => {
+        btn.classList.toggle("bg-ink", btn === filterButton);
+        btn.classList.toggle("text-white", btn === filterButton);
+      });
+      renderProducts();
+    });
+
+    // Select input changes sort order (event handling).
+    document.querySelector("#sortSelect").addEventListener("change", event => {
+      activeSort = event.target.value;
+      renderProducts();
+    });
+
+    // Mobile navigation show/hide toggle.
+    document.querySelector("#mobileToggle").addEventListener("click", function() {
+      const nav = document.querySelector("#mobileNav");
+      const hidden = nav.classList.toggle("hidden");
+      this.setAttribute("aria-expanded", String(!hidden));
+    });
+
+    // FAQ accordion toggle.
+    document.querySelectorAll(".faqToggle").forEach(button => {
+      button.addEventListener("click", () => {
+        const answer = button.nextElementSibling;
+        const hidden = answer.classList.toggle("hidden");
+        button.setAttribute("aria-expanded", String(!hidden));
+        button.lastElementChild.textContent = hidden ? "＋" : "－";
+      });
+    });
+
+    // Form validation: required fields, email format, 10-digit mobile, message length and checkbox.
+    document.querySelector("#contactForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const name = document.querySelector("#name").value.trim();
+      const email = document.querySelector("#mail").value.trim();
+      const phone = document.querySelector("#phone").value.trim();
+      const message = document.querySelector("#message").value.trim();
+      let valid = true;
+
+      document.querySelectorAll("#nameErr,#mailErr,#phoneErr,#messageErr").forEach(el => el.textContent = "");
+      if (name.length < 3) { document.querySelector("#nameErr").textContent = "Please enter at least 3 characters."; valid = false; }
+      if (!/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(email)) { document.querySelector("#mailErr").textContent = "Enter a valid email."; valid = false; }
+      if (!/^[0-9]{10}$/.test(phone)) { document.querySelector("#phoneErr").textContent = "Enter a 10-digit mobile number."; valid = false; }
+      if (message.length < 10) { document.querySelector("#messageErr").textContent = "Message must be at least 10 characters."; valid = false; }
+      if (!document.querySelector("#agree").checked) valid = false;
+
+      const status = document.querySelector("#formStatus");
+      if (valid) {
+        status.textContent = `Thanks ${name}! Your message has been received (demo).`;
+        status.className = "text-sm font-bold text-emerald-700";
+        event.target.reset();
+      } else {
+        status.textContent = "Please check all fields and accept the confirmation.";
+        status.className = "text-sm font-bold text-red-600";
+      }
+    });
+
+    // Dynamic current year + initial page rendering.
+    document.querySelector("#year").textContent = new Date().getFullYear();
+    renderProducts();
+  </script>
+</body>
+</html>
